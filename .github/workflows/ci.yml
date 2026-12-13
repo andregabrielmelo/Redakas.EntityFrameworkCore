@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and test
+    uses: andregabrielmelo/workflows/.github/workflows/dotnet-ci.yml@221ceb10f432da8ec12923e315a17a0912610851 # main
+    with:
+      solution: Redakas.EntityFrameworkCore.slnx

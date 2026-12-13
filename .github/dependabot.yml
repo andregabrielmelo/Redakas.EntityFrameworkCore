@@ -1,0 +1,35 @@
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
+      include: scope
+    groups:
+      dotnet-platform:
+        patterns: ["Microsoft.*", "System.*", "Npgsql.*"]
+      tests:
+        patterns: ["xunit*", "NSubstitute", "Shouldly", "Testcontainers.*"]
+    # The package's own dependencies declare the lowest version that works; raise them on purpose.
+    ignore: 
+      - dependency-name: "Microsoft.EntityFrameworkCore"
+      - dependency-name: "Redakas.SharedKernel"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: dotnet-sdk
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build

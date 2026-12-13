@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Redakas.EntityFrameworkCore/Redakas.EntityFrameworkCore.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Redakas.EntityFrameworkCore.Tests/Redakas.EntityFrameworkCore.Tests.csproj" />
+  </Folder>
+</Solution>

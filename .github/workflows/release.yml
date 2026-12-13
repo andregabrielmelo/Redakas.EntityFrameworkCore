@@ -1,0 +1,23 @@
+name: Release
+
+# release-please keeps a release pull request open from the Conventional Commits on main. Merging
+# it tags the release (v1.2.0) and publishes the package to nuget.org with trusted publishing.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Release
+    uses: andregabrielmelo/workflows/.github/workflows/nuget-release.yml@221ceb10f432da8ec12923e315a17a0912610851 # main
+    permissions:
+      contents: write
+      pull-requests: write
+      id-token: write
+    with:
+      project: src/Redakas.EntityFrameworkCore
+    secrets:
+      NUGET_USER: ${{ secrets.NUGET_USER }}
