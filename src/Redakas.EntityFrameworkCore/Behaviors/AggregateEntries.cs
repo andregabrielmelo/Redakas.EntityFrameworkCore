@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Redakas.SharedKernel;
 
-namespace Redakas.EntityFrameworkCore.Interceptors;
+namespace Redakas.EntityFrameworkCore.Behaviors;
 
 /// <summary>
 /// Finds the aggregate roots a save changes only through an entity inside them, such as an order

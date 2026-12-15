@@ -1,4 +1,4 @@
-namespace Redakas.SharedKernel;
+namespace Redakas.EntityFrameworkCore.Behaviors;
 
 /// <summary>
 /// An aggregate under optimistic locking: an application-managed version that the persistence

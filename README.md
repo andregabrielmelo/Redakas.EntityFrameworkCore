@@ -2,7 +2,7 @@
 
 EF Core interceptors for aggregates built on Redakas.SharedKernel. Provider-independent, and
 independent of how events are published: they go through the kernel's `IDomainEventDispatcher`
-port.
+port. Everything is in the `Redakas.EntityFrameworkCore.Behaviors` namespace.
 
 | Registration | What it does |
 |---|---|
@@ -12,6 +12,8 @@ port.
 | `AddAggregateInterceptors()` | all three, in the order that matters: timestamps, version, events |
 
 ```csharp
+using Redakas.EntityFrameworkCore.Behaviors;
+
 services.AddAggregateInterceptors();
 services.AddMediatorDomainEventDispatcher();   // Redakas.Mediator, or register your own IDomainEventDispatcher
 services.AddDbContext<AppDbContext>((provider, options) => options
@@ -25,8 +27,7 @@ are the API.
 
 ## The markers an entity implements
 
-The package also defines the two interfaces its interceptors look for, in the
-`Redakas.SharedKernel` namespace, so a model's `using` is the same as for the kernel's types:
+The package also defines the two interfaces its interceptors look for:
 
 | Type | Purpose |
 |---|---|
@@ -34,8 +35,8 @@ The package also defines the two interfaces its interceptors look for, in the
 | `IHasOptimisticLock` | an aggregate whose `Version` the persistence layer raises on every save that changes it |
 
 They live here, not in Redakas.SharedKernel, because only a persistence layer gives them meaning. A
-domain project that must not reference EF Core declares its own copies instead, and its
-persistence layer keeps them with its own interceptors.
+domain project that must not reference EF Core declares its own copies instead. These interceptors
+don't recognize the copies, so its persistence layer needs interceptors of its own too.
 
 ## What it needs from your model
 
@@ -61,6 +62,18 @@ persistence layer keeps them with its own interceptors.
 
 Value converters (Vogen, smart enums), translating provider exceptions (a Postgres unique
 violation), entity configurations and migrations.
+
+## Upgrading from 1.x
+
+2.0 moves every public type to `Redakas.EntityFrameworkCore.Behaviors`. Nothing else changes:
+
+| Type | Namespace in 1.x |
+|---|---|
+| `IHasTimestamps`, `IHasOptimisticLock` | `Redakas.SharedKernel` |
+| `ServiceCollectionExtensions` (`AddAggregateInterceptors()` and the others) | `Redakas.EntityFrameworkCore` |
+
+Add `using Redakas.EntityFrameworkCore.Behaviors;` where they're used, and recompile anything built
+against 1.x.
 
 Copied from Cartly at `24db868` (`Infrastructure/Data/Interceptors`). The event interceptor now
 works on any `DbContext` and finds entities by `IHasDomainEvents`.

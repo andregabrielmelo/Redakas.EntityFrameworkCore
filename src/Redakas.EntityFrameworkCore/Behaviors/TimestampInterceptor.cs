@@ -1,8 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
-using Redakas.SharedKernel;
 
-namespace Redakas.EntityFrameworkCore.Interceptors;
+namespace Redakas.EntityFrameworkCore.Behaviors;
 
 /// <summary>
 /// Sets <see cref="IHasTimestamps"/> before each save, to the save's time: both timestamps on an

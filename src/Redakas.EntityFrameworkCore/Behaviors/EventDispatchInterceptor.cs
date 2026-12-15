@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Redakas.SharedKernel;
 
-namespace Redakas.EntityFrameworkCore.Interceptors;
+namespace Redakas.EntityFrameworkCore.Behaviors;
 
 /// <summary>
 /// Dispatches the domain events of every tracked <see cref="IHasDomainEvents"/> once
