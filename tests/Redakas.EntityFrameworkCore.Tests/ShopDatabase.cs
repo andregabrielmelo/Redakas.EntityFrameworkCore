@@ -68,10 +68,23 @@ internal sealed class ShopDatabase(ServiceProvider provider, FakeTimeProvider ti
     public async Task ChangeAsync(Guid id, Action<Order> change)
     {
         await using var context = NewContext();
-        var order = await context
-            .Orders.Include(o => o.Lines)
-            .SingleAsync(o => o.Id == id, TestContext.Current.CancellationToken);
-        change(order);
+        change(await LoadAsync(context, id));
+        await context.SaveChangesAsync(TestContext.Current.CancellationToken);
+    }
+
+    /// <summary>The whole aggregate, tracked by <paramref name="context"/>.</summary>
+    public static Task<Order> LoadAsync(ShopContext context, Guid id) =>
+        context
+            .Orders.Include(order => order.Lines)
+                .ThenInclude(line => line.Discounts)
+            .Include(order => order.Notes)
+            .SingleAsync(order => order.Id == id, TestContext.Current.CancellationToken);
+
+    /// <summary>Saves new entities together, in a context of their own.</summary>
+    public async Task SaveAsync(params object[] entities)
+    {
+        await using var context = NewContext();
+        context.AddRange(entities);
         await context.SaveChangesAsync(TestContext.Current.CancellationToken);
     }
 
