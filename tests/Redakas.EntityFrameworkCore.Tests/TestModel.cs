@@ -3,13 +3,17 @@ namespace Redakas.EntityFrameworkCore.Tests;
 internal sealed record OrderPlaced(Guid OrderId) : DomainEventBase;
 
 /// <summary>An aggregate root with timestamps, a version and domain events.</summary>
-internal sealed class Order : EntityBase<Guid>, IAggregateRoot, IHasTimestamps, IHasOptimisticLock
+internal class Order : EntityBase<Guid>, IAggregateRoot, IHasTimestamps, IHasOptimisticLock
 {
     private readonly List<OrderLine> _lines = [];
+
+    private readonly List<OrderNote> _notes = [];
 
     public string Customer { get; private set; } = "";
 
     public IReadOnlyList<OrderLine> Lines => _lines;
+
+    public IReadOnlyList<OrderNote> Notes => _notes;
 
     public DateTimeOffset CreatedAtUtc { get; private set; }
 
@@ -34,6 +38,27 @@ internal sealed class Order : EntityBase<Guid>, IAggregateRoot, IHasTimestamps, 
     }
 
     public void RemoveLine(Guid lineId) => _lines.RemoveAll(line => line.Id == lineId);
+
+    public void MoveLinesTo(Order other)
+    {
+        other._lines.AddRange(_lines);
+        _lines.Clear();
+    }
+
+    public void AddNote(string text) => _notes.Add(new OrderNote(Guid.CreateVersion7(), text));
+
+    public void RemoveNotes() => _notes.Clear();
+}
+
+/// <summary>A root derived from another, stored in the same table (TPH).</summary>
+internal sealed class RushOrder : Order
+{
+    public static RushOrder PlaceRush(string customer)
+    {
+        var order = new RushOrder { Id = Guid.CreateVersion7() };
+        order.Rename(customer);
+        return order;
+    }
 }
 
 /// <summary>An entity inside the order: the order navigates to it.</summary>
@@ -47,6 +72,27 @@ internal sealed class OrderLine(Guid id, Guid orderId, Guid productId, int quant
     public Guid ProductId { get; private set; } = productId;
 
     public int Quantity { get; set; } = quantity;
+
+    /// <summary>Entities two levels inside the order.</summary>
+    public List<LineDiscount> Discounts { get; } = [];
+}
+
+/// <summary>An entity inside an order's line.</summary>
+internal sealed class LineDiscount(Guid id, int percent)
+{
+    public Guid Id { get; private set; } = id;
+
+    public int Percent { get; set; } = percent;
+}
+
+/// <summary>An entity inside the order whose foreign key is optional, so removing it keeps its row.</summary>
+internal sealed class OrderNote(Guid id, string text)
+{
+    public Guid Id { get; private set; } = id;
+
+    public Guid? OrderId { get; private set; }
+
+    public string Text { get; set; } = text;
 }
 
 /// <summary>Another aggregate, with timestamps and a version of its own.</summary>
@@ -75,8 +121,17 @@ internal sealed class ShopContext(DbContextOptions<ShopContext> options) : DbCon
             order.Property(o => o.Version).IsConcurrencyToken();
             order.HasMany(o => o.Lines).WithOne().HasForeignKey(line => line.OrderId);
             order.Navigation(o => o.Lines).HasField("_lines");
+            order.HasMany(o => o.Notes).WithOne().HasForeignKey(note => note.OrderId);
+            order.Navigation(o => o.Notes).HasField("_notes");
         });
-        modelBuilder.Entity<OrderLine>().Property(line => line.Id).ValueGeneratedNever();
+        modelBuilder.Entity<RushOrder>();
+        modelBuilder.Entity<OrderNote>().Property(note => note.Id).ValueGeneratedNever();
+        modelBuilder.Entity<OrderLine>(line =>
+        {
+            line.Property(l => l.Id).ValueGeneratedNever();
+            line.HasMany(l => l.Discounts).WithOne().IsRequired();
+        });
+        modelBuilder.Entity<LineDiscount>().Property(d => d.Id).ValueGeneratedNever();
         modelBuilder
             .Entity<OrderLine>()
             .HasOne<Product>()
