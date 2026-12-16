@@ -16,6 +16,9 @@ updates:
     ignore: 
       - dependency-name: "Microsoft.EntityFrameworkCore"
       - dependency-name: "Redakas.SharedKernel"
+      # Only the tests reference it, but Dependabot adds it to the package too, since EF Core brings
+      # it in: every consumer would then need the tests' version.
+      - dependency-name: "Microsoft.Extensions.DependencyInjection"
 
   - package-ecosystem: github-actions
     directory: /
