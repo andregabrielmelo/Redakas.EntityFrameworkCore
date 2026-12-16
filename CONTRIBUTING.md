@@ -34,6 +34,8 @@ severities; any analyzer warning fails the build.
    version and changelog.
 2. Merge the release pull request. It tags the release (`v1.1.0`), and `release.yml` publishes the
    package to nuget.org with trusted publishing.
+3. If publishing fails after the tag exists, fix the cause and publish that tag:
+   `gh workflow run release.yml -f tag=v1.1.0`.
 
 1.0.0 was published by hand and tagged `v1.0.0`, so release-please starts from it.
 
