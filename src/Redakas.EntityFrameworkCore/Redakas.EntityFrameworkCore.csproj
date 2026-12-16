@@ -2,7 +2,7 @@
   <PropertyGroup>
     <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
     <!-- x-release-please-start-version -->
-    <VersionPrefix>1.0.1</VersionPrefix>
+    <VersionPrefix>2.0.0</VersionPrefix>
     <!-- x-release-please-end -->
     <Description>EF Core interceptors, and the markers they look for, for aggregates built on Redakas.SharedKernel: timestamps (IHasTimestamps), application-managed optimistic lock versions (IHasOptimisticLock), and domain event dispatch after a save through IDomainEventDispatcher, each reaching the aggregate root when only an entity inside it changed. Provider-independent, and independent of how events are published.</Description>
     <PackageTags>efcore;entity-framework-core;interceptor;ddd;aggregate;optimistic-concurrency;domain-events</PackageTags>
