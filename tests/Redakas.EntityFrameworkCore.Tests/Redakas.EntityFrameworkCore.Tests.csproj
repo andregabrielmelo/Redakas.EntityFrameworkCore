@@ -16,6 +16,7 @@
 
   <ItemGroup>
     <Using Include="Microsoft.EntityFrameworkCore" />
+    <Using Include="Redakas.EntityFrameworkCore.Behaviors" />
     <Using Include="Redakas.SharedKernel" />
   </ItemGroup>
 </Project>

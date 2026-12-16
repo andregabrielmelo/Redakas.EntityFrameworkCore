@@ -1,10 +1,9 @@
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using Redakas.EntityFrameworkCore.Interceptors;
 using Redakas.SharedKernel;
 
-namespace Redakas.EntityFrameworkCore;
+namespace Redakas.EntityFrameworkCore.Behaviors;
 
 /// <summary>
 /// Registers the aggregate interceptors as scoped <see cref="ISaveChangesInterceptor"/>s. EF Core

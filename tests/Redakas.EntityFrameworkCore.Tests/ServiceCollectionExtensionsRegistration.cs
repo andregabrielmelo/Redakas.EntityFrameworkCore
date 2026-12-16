@@ -1,6 +1,5 @@
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.DependencyInjection;
-using Redakas.EntityFrameworkCore.Interceptors;
 
 namespace Redakas.EntityFrameworkCore.Tests;
 

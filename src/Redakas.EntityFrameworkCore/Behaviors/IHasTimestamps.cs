@@ -1,4 +1,4 @@
-namespace Redakas.SharedKernel;
+namespace Redakas.EntityFrameworkCore.Behaviors;
 
 /// <summary>
 /// An entity whose creation and last change times are kept by the persistence layer: it sets

@@ -1,8 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
-using Redakas.SharedKernel;
 
-namespace Redakas.EntityFrameworkCore.Interceptors;
+namespace Redakas.EntityFrameworkCore.Behaviors;
 
 /// <summary>
 /// Raises the version of every <see cref="IHasOptimisticLock"/> aggregate a save changes:
